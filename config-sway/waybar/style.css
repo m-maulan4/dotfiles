@@ -1,0 +1,60 @@
+/* Samakan tema dengan fuzzel.ini: bg #242424, aksen #89b4fa, border #4d4d4d */
+* {
+    font-family: "Liberation Mono", "Font Awesome 7 Free", monospace;
+    font-size: 14px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(36, 36, 36, 0.95);
+    color: #ffffff;
+    border-bottom: 1px solid #4d4d4d;
+}
+
+button {
+    border: none;
+    border-radius: 0;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: #888888;
+}
+
+#workspaces button.focused {
+    background: #89b4fa;
+    color: #11111b;
+}
+
+#workspaces button.urgent {
+    background: #f62b5a;
+    color: #11111b;
+}
+
+#window {
+    padding: 0 10px;
+    color: #ffffff;
+}
+
+#clock,
+#network,
+#cpu,
+#memory,
+#pulseaudio,
+#backlight,
+#battery,
+#tray {
+    padding: 0 10px;
+}
+
+#battery.warning {
+    color: #e3c401;
+}
+
+#battery.critical {
+    color: #f62b5a;
+}
+
+#pulseaudio.muted {
+    color: #888888;
+}

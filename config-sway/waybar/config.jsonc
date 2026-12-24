@@ -1,0 +1,78 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 2,
+
+    "modules-left": ["sway/workspaces", "sway/window"],
+    "modules-center": ["clock"],
+    "modules-right": ["network", "cpu", "memory", "pulseaudio", "backlight", "battery", "tray"],
+
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "format": "{name}"
+    },
+
+    "sway/window": {
+        "max-length": 50
+    },
+
+    "clock": {
+        "interval": 1,
+        "format": "\uf017 {:%a %d %b %H:%M}",
+        "format-alt": "\uf017 {:%Y-%m-%d %H:%M:%S}",
+        "tooltip-format": "{:%Y-%m-%d %H:%M:%S}"
+    },
+
+    "network": {
+        "format-wifi": "\uf1eb {essid} ({signalStrength}%)",
+        "format-ethernet": "\uf6ff {ifname}",
+        "format-disconnected": "\uf071 Terputus",
+        "tooltip-format": "{ifname} via {gwaddr}\n{ipaddr}/{cidr}"
+    },
+
+    "cpu": {
+        "format": "\uf2db {usage}%"
+    },
+
+    "memory": {
+        "format": "\uf538 {percentage}%"
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "\uf6a9 {volume}%",
+        "format-icons": {
+            "default": ["\uf027", "\uf028", "\uf028"]
+        },
+        "scroll-step": 5.0,
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "{icon} {percent}%",
+        "format-icons": ["\uf185"],
+        "on-scroll-up": "brightnessctl set 5%+",
+        "on-scroll-down": "if test $(brightnessctl -m | cut -d, -f4 | tr -d %) -le 10; then brightnessctl set 5%; else brightnessctl set 5%-; fi"
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "\uf0e7 {capacity}%",
+        "format-plugged": "\uf1e6 {capacity}%",
+        "format-icons": {
+            "default": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"]
+        },
+        "tooltip-format": "{timeTo}\n{capacity}%"
+    }
+}
