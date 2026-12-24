@@ -8,7 +8,7 @@
 window#waybar {
     background: rgba(36, 36, 36, 0.95);
     color: #ffffff;
-    border-bottom: 1px solid #4d4d4d;
+    /* border-bottom: 1px solid #4d4d4d; */
 }
 
 button {
@@ -43,8 +43,13 @@ button {
 #pulseaudio,
 #backlight,
 #battery,
-#tray {
-    padding: 0 10px;
+#tray,
+#custom-power {
+    padding: 0 8px;
+}
+
+#custom-power:hover {
+    color: #89b4fa;
 }
 
 #battery.warning {

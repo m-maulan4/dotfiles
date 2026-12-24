@@ -1,12 +1,11 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 32,
-    "spacing": 2,
+    "height": 28,
 
     "modules-left": ["sway/workspaces", "sway/window"],
     "modules-center": ["clock"],
-    "modules-right": ["network", "cpu", "memory", "pulseaudio", "backlight", "battery", "tray"],
+    "modules-right": ["network", "cpu", "memory", "pulseaudio", "backlight", "battery", "tray", "custom/power"],
 
     "sway/workspaces": {
         "disable-scroll": true,
@@ -26,9 +25,9 @@
 
     "network": {
         "format-wifi": "\uf1eb {essid} ({signalStrength}%)",
-        "format-ethernet": "\uf6ff {ifname}",
+        "format-ethernet": "\uf6ff Eth",
         "format-disconnected": "\uf071 Terputus",
-        "tooltip-format": "{ifname} via {gwaddr}\n{ipaddr}/{cidr}"
+        "tooltip-format": "{ifname} via {ipaddr}/{cidr}"
     },
 
     "cpu": {
@@ -74,5 +73,17 @@
             "default": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"]
         },
         "tooltip-format": "{timeTo}\n{capacity}%"
+    },
+
+    "custom/power": {
+        "format": "\uf011",
+        "tooltip": "Power menu",
+        "menu": "on-click",
+        "menu-file": "$HOME/.config/waybar/power-menu.xml",
+        "menu-actions": {
+            "shutdown": "systemctl poweroff",
+            "reboot": "systemctl reboot",
+            "logout": "swaymsg exit"
+        }
     }
 }
