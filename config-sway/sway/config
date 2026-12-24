@@ -14,7 +14,7 @@ include /etc/sway/config-vars.d/*
 
 ### Output
 # List output names with: swaymsg -t get_outputs
-output eDP-1 scale 1.25
+output eDP-1 resolution 1920x1080@60.020Hz scale 1.3
 
 ### Border
 # Sembunyikan titlebar; window floating diberi border 3px sebagai penanda
@@ -131,5 +131,8 @@ bindsym $mod+r mode "resize"
 
 ### Status bar
 exec_always pkill waybar; waybar
+#bar {
+#    swaybar_command waybar
+#}
 
 include /etc/sway/config.d/*
