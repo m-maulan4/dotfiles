@@ -21,12 +21,32 @@ set $ws10 "10"
 set $refresh_i3status killall -SIGUSR1 i3status
 
 ###############################################################################
+# Display
+###############################################################################
+
+# DPI 120 (= 96 DPI x 1.25). Keeps native 1920x1080 resolution; DPI-aware
+# apps render larger and sharper. Adjust output name for external monitors.
+exec_always --no-startup-id xrandr --output eDP-1 --mode 1920x1080 --dpi 120
+
+###############################################################################
 # Appearance
 ###############################################################################
 
 # Font for window titles and bar (unless overridden in bar block).
 font pango:monospace 8
 #font pango:DejaVu Sans Mono 8
+
+# Borders: hide borders on tiling windows; keep a border on floating windows.
+default_border pixel 0
+default_floating_border pixel 2
+
+# Dark window colors, matching the polybar palette (polybar/colors.ini).
+client.background       #282A2E
+client.focused          #F0C674 #282A2E #C5C8C6 #F0C674 #F0C674
+client.focused_inactive #373B41 #373B41 #C5C8C6 #282A2E #373B41
+client.unfocused        #373B41 #282A2E #C5C8C6 #282A2E #373B41
+client.urgent           #A54242 #A54242 #FFFFFF #A54242 #A54242
+client.placeholder      #282A2E #282A2E #C5C8C6 #282A2E #282A2E
 
 ###############################################################################
 # Autostart
@@ -206,7 +226,7 @@ bindsym $mod+r mode "resize"
 # Bar
 ###############################################################################
 
-# Start i3bar (workspace bar + i3status system info).
-bar {
-        status_command i3status
-}
+# Start Polybar bar "top" (~/.config/polybar/config.ini) instead of i3bar.
+# exec_always restarts it on reload/restart; kill old instances first and wait
+# until they exit, so bars do not pile up. (pkill/pgrep used: killall is absent.)
+exec_always --no-startup-id sh -c 'pkill -x polybar; while pgrep -x polybar >/dev/null; do sleep 1; done; polybar top &'
