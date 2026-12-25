@@ -16,17 +16,17 @@ Daftar paket siap pakai untuk penggunaan harian pada Debian 13 netinst tanpa Des
 
 * **Audio:** `pipewire`, `pipewire-pulse`, `wireplumber`, `pamixer`, `pavucontrol`, `playerctl`
 
-* **Network & Bluetooth:** `network-manager`, `nm-tray`, `bluez`, `blueman`
+* **Network & Bluetooth:** `network-manager`
 
-* **Auth & Automount:** `policykit-1-gnome`, `gnome-keyring`, `gvfs`, `gvfs-backends`, `udisks2`
+* **Auth & Automount:** `mate-polkit`, `gnome-keyring`, `gvfs`, `gvfs-backends`, `udisks2`
 
 ## 3. Utilitas Harian
 
 * **File & Archive:** `thunar`, `thunar-archive-plugin`, `file-roller`, `unzip`, `p7zip-full`, `rsync`
 
-* **Screenshot & Clipboard:** `flameshot`, `maim`, `xclip`, `greenclip`
+* **Screenshot & Clipboard:** `flameshot`, `maim`, `xclip`
 
-* **Display, Power & Monitor:** `arandr`, `brightnessctl`, `acpi`, `upower`, `tlp`, `btop`, `xdg-utils`
+* **Display, Power & Monitor:** `arandr`, `brightnessctl`, `acpi`, `upower`, `tlp`, `htop`, `xdg-utils`
 
 ## Perintah Instalasi
 
@@ -42,20 +42,20 @@ Logout dan login kembali sebagai user biasa, lalu jalankan instalasi paket:
 
 ```
 sudo apt update
-sudo apt install --no-install-recommends \
+sudo apt install \
   xserver-xorg xinit x11-xserver-utils dbus-x11 i3 alacritty git sudo \
   rofi polybar picom feh \
   lxappearance gnome-themes-extra adwaita-icon-theme qt5ct qt6ct adwaita-qt adwaita-qt6 \
   pipewire pipewire-pulse wireplumber pamixer pavucontrol playerctl \
-  network-manager nm-tray bluez blueman \
-  policykit-1-gnome gnome-keyring gvfs gvfs-backends udisks2 \
+  network-manager \
+  mate-polkit gnome-keyring gvfs gvfs-backends udisks2 \
   thunar thunar-archive-plugin file-roller unzip p7zip-full rsync \
   flameshot maim xclip \
-  arandr brightnessctl acpi upower tlp btop xdg-utils
+  arandr brightnessctl acpi upower tlp htop xdg-utils
 
 ```
 
-*(Catatan: cek ketersediaan `greenclip` dan `adwaita-qt6` di mirror Trixie lokal jika tidak ditemukan.)*
+*(Catatan: cek ketersediaan `adwaita-qt6` di mirror Trixie lokal jika tidak ditemukan.)*
 
 ## Post-Install
 
