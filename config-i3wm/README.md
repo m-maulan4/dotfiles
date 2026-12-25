@@ -28,7 +28,19 @@ Daftar paket siap pakai untuk penggunaan harian pada Debian 13 netinst tanpa Des
 
 * **Display, Power & Monitor:** `arandr`, `brightnessctl`, `acpi`, `upower`, `tlp`, `htop`, `xdg-utils`
 
-## Perintah Instalasi
+## Instalasi Otomatis (disarankan)
+
+Gunakan `install.sh` untuk memasang semua paket, membuat symlink konfigurasi, mengaktifkan layanan, dan menyiapkan auto-start i3:
+
+```
+./install.sh
+```
+
+Script akan meminta konfirmasi dan memakai `sudo` untuk instalasi paket serta pengaktifan layanan.
+
+---
+
+## Perintah Instalasi (Manual)
 
 Jika `sudo` belum terpasang, masuk ke root dengan `su -`, install `sudo`, lalu tambahkan user ke grup sudo:
 

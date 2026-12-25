@@ -66,6 +66,9 @@ exec --no-startup-id nm-applet
 # Set wallpaper background.
 exec_always --no-startup-id feh --bg-fill Pictures/wallpaper.jpg
 
+# Compositor (picom) for transparency and window effects.
+exec_always --no-startup-id picom --config ~/.config/picom/picom.conf -b
+
 ###############################################################################
 # Audio / Media Keys
 ###############################################################################
