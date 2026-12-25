@@ -1,30 +1,107 @@
-# config-i3wm
+# Debian 13 (Trixie) i3-wm Setup (Tanpa DE & DM)
 
-Konfigurasi i3wm: i3 + Polybar, tema gelap GTK, DPI 120, dan dropdown
-powermenu berbasis Rofi.
+Daftar paket siap pakai untuk penggunaan harian pada Debian 13 netinst tanpa Desktop Environment, tanpa Display Manager, tanpa paket font, dan tanpa browser/viewer, dengan tema Adwaita.
 
-## Struktur
+## 1. Core & Session
+
+* **X11 & Window Manager:** `xserver-xorg`, `xinit`, `x11-xserver-utils`, `dbus-x11`, `i3`
+
+* **Terminal & Dasar:** `alacritty`, `git`, `sudo`
+
+## 2. Desktop, Tema Adwaita & Integrasi Sistem
+
+* **Launcher, Bar & Tampilan:** `rofi`, `polybar`, `picom`, `feh`
+
+* **Tema Adwaita & Qt:** `lxappearance`, `gnome-themes-extra`, `adwaita-icon-theme`, `qt5ct`, `qt6ct`, `adwaita-qt`, `adwaita-qt6`
+
+* **Audio:** `pipewire`, `pipewire-pulse`, `wireplumber`, `pamixer`, `pavucontrol`, `playerctl`
+
+* **Network & Bluetooth:** `network-manager`, `nm-tray`, `bluez`, `blueman`
+
+* **Auth & Automount:** `policykit-1-gnome`, `gnome-keyring`, `gvfs`, `gvfs-backends`, `udisks2`
+
+## 3. Utilitas Harian
+
+* **File & Archive:** `thunar`, `thunar-archive-plugin`, `file-roller`, `unzip`, `p7zip-full`, `rsync`
+
+* **Screenshot & Clipboard:** `flameshot`, `maim`, `xclip`, `greenclip`
+
+* **Display, Power & Monitor:** `arandr`, `brightnessctl`, `acpi`, `upower`, `tlp`, `btop`, `xdg-utils`
+
+## Perintah Instalasi
+
+Jika `sudo` belum terpasang, masuk ke root dengan `su -`, install `sudo`, lalu tambahkan user ke grup sudo:
 
 ```
-config-i3wm/
-├── i3/config              # konfigurasi i3 (keybinding, autostart, bar)
-├── polybar/
-│   ├── config.ini         # bar "top" dan semua modul
-│   ├── colors.ini         # palet warna bar
-│   └── scripts/           # active-window, brightness, network-status, powermenu
-├── gtk-3.0/settings.ini   # tema gelap GTK3 (Adwaita + prefer-dark)
-├── gtk-4.0/settings.ini   # tema gelap GTK4 (Adwaita + prefer-dark)
-└── link-config.sh         # symlink folder ke ~/.config/
+apt update && apt install -y sudo
+usermod -aG sudo <username>
+
 ```
 
-## Instalasi
+Logout dan login kembali sebagai user biasa, lalu jalankan instalasi paket:
 
-```bash
-cd config-i3wm
-./link-config.sh                # link semua folder ke ~/.config/
-./link-config.sh i3 polybar     # folder tertentu saja
-./link-config.sh -f             # backup & ganti yang sudah ada
+```
+sudo apt update
+sudo apt install --no-install-recommends \
+  xserver-xorg xinit x11-xserver-utils dbus-x11 i3 alacritty git sudo \
+  rofi polybar picom feh \
+  lxappearance gnome-themes-extra adwaita-icon-theme qt5ct qt6ct adwaita-qt adwaita-qt6 \
+  pipewire pipewire-pulse wireplumber pamixer pavucontrol playerctl \
+  network-manager nm-tray bluez blueman \
+  policykit-1-gnome gnome-keyring gvfs gvfs-backends udisks2 \
+  thunar thunar-archive-plugin file-roller unzip p7zip-full rsync \
+  flameshot maim xclip \
+  arandr brightnessctl acpi upower tlp btop xdg-utils
+
 ```
 
-Script membuat symlink `~/.config/<folder>` ke folder di repo ini; folder
-lama di-backup sebagai `~/.config/<folder>.bak.<timestamp>`.
+*(Catatan: cek ketersediaan `greenclip` dan `adwaita-qt6` di mirror Trixie lokal jika tidak ditemukan.)*
+
+## Post-Install
+
+### 1. Aktifkan service sistem
+
+```
+sudo systemctl enable NetworkManager bluetooth tlp
+
+```
+
+### 2. Start i3 tanpa Display Manager
+
+Buat file `~/.xinitrc`:
+
+```
+echo "exec i3" > ~/.xinitrc
+
+```
+
+Agar langsung masuk ke i3 setelah login di TTY1, tambahkan ke `~/.bash_profile` (atau `~/.profile`):
+
+```
+if [ -z "$DISPLAY" ] && [ "$XDG_VTNR" -eq 1 ]; then
+  exec startx
+fi
+
+```
+
+*(Jika menggunakan zsh, taruh blok tersebut di `~/.zprofile`. Untuk masuk manual tanpa auto-start, gunakan `startx`.)*
+
+### 3. Aktivasi Tema Adwaita
+
+* **GTK 2/3 & Ikon:** Jalankan `lxappearance`, pilih `Adwaita` (atau `Adwaita-dark`) dan ikon `Adwaita`.
+
+* **GTK 4 / libadwaita (dark):**
+
+  ```
+  gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+  
+  ```
+
+* **Qt:** Tambahkan ke `/etc/environment`:
+
+  ```
+  QT_QPA_PLATFORMTHEME=qt5ct
+  
+  ```
+
+  (Gunakan `qt6ct` sesuai kebutuhan, lalu pilih tema Adwaita di aplikasi `qt5ct`/`qt6ct`.)
