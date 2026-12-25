@@ -26,7 +26,8 @@ set $refresh_i3status killall -SIGUSR1 i3status
 
 # DPI 120 (= 96 DPI x 1.25). Keeps native 1920x1080 resolution; DPI-aware
 # apps render larger and sharper. Adjust output name for external monitors.
-exec_always --no-startup-id xrandr --output eDP-1 --mode 1920x1080 --dpi 120
+exec --no-startup-id xrdb -merge ~/.Xresources
+exec --no-startup-id xrandr --output eDP-1 --mode 1920x1080 --dpi 120
 
 ###############################################################################
 # Appearance
