@@ -3,8 +3,8 @@ Description=Headroom AI Proxy
 After=network-online.target
 
 [Service]
-Environment=PATH=/home/USERNAME/.local/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=/home/USERNAME/.local/bin/headroom proxy --host 127.0.0.1 --port 8787 --code-aware --memory --memory-db-path /home/USERNAME/.config/headroom/memory.db
+Type=simple
+ExecStart=/home/maulana/.local/bin/headroom proxy --host 127.0.0.1 --port 8787 --code-aware --memory --memory-db-path /home/maulana/.config/headroom/memory.db
 Restart=always
 RestartSec=5
 
