@@ -88,11 +88,8 @@ tiling_drag modifier titlebar
 # Terminal.
 bindsym $mod+Return exec i3-sensible-terminal
 
-# Application launcher (dmenu).
-bindsym $mod+d exec --no-startup-id dmenu_run
-# Alternative launchers:
-# bindsym $mod+d exec "rofi -modi drun,run -show drun"
-# bindsym $mod+d exec --no-startup-id i3-dmenu-desktop
+# Application launcher (rofi).
+bindsym $mod+d exec --no-startup-id rofi -show drun 
 
 # Kill focused window.
 bindsym $mod+Shift+q kill

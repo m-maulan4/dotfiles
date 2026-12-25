@@ -1,0 +1,9 @@
+/**
+ * Rofi user config.
+ *
+ * Theme is selected with the @theme directive below (the format
+ * rofi-theme-selector writes when picking a theme). Remove/comment
+ * it to fall back to the rofi builtin default theme.
+ */
+
+@theme "/usr/share/rofi/themes/DarkBlue.rasi"
