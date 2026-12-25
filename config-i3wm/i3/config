@@ -83,6 +83,9 @@ floating_modifier $mod
 # Drag tiling windows by the title bar, or anywhere while holding the modifier.
 tiling_drag modifier titlebar
 
+# Mouse tidak membuat fokus berpindah aplikasi.
+focus_follows_mouse no
+
 ###############################################################################
 # Applications
 ###############################################################################
@@ -91,7 +94,7 @@ tiling_drag modifier titlebar
 bindsym $mod+Return exec i3-sensible-terminal
 
 # Application launcher (rofi).
-bindsym $mod+d exec --no-startup-id rofi -show drun 
+bindsym $mod+d exec --no-startup-id rofi -show drun -display-drun "App"
 
 # Kill focused window.
 bindsym $mod+Shift+q kill
