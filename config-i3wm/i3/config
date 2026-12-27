@@ -35,8 +35,8 @@ exec_always --no-startup-id xrandr --dpi 120
 ###############################################################################
 
 # Font for window titles and bar (unless overridden in bar block).
-font pango:monospace 8
-#font pango:DejaVu Sans Mono 8
+font pango:monospace 6
+#font pango:DejaVu Sans Mono 6
 
 # Borders: hide borders on tiling windows; keep a border on floating windows.
 default_border pixel 0
@@ -44,7 +44,7 @@ default_floating_border pixel 2
 
 # Dark window colors, matching the polybar palette (polybar/colors.ini).
 client.background       #282A2E
-client.focused          #F0C674 #282A2E #C5C8C6 #F0C674 #F0C674
+client.focused          #F0C674 #F0C674 #373B41
 client.focused_inactive #373B41 #373B41 #C5C8C6 #282A2E #373B41
 client.unfocused        #373B41 #282A2E #C5C8C6 #282A2E #373B41
 client.urgent           #A54242 #A54242 #FFFFFF #A54242 #A54242
@@ -178,6 +178,10 @@ bindsym $mod+7 workspace number $ws7
 bindsym $mod+8 workspace number $ws8
 bindsym $mod+9 workspace number $ws9
 bindsym $mod+0 workspace number $ws10
+
+# Switch to next/previous workspace (arrow keys).
+bindsym Control+$mod+Left workspace prev
+bindsym Control+$mod+Right workspace next
 
 # Move focused container to workspace.
 bindsym $mod+Shift+1 move container to workspace number $ws1
