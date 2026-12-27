@@ -56,5 +56,5 @@ elif [[ "$interface" =~ ^wl ]]; then
     fi
 
 else
-    echo "%{F${PRIMARY}}%{F-} Ethernet"
+    echo "%{F${PRIMARY}}%{F-} Eth"
 fi
