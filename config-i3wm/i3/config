@@ -105,6 +105,10 @@ bindsym $mod+d exec --no-startup-id rofi -show drun -display-drun "App"
 # Kill focused window.
 bindsym $mod+Shift+q kill
 
+# Screenshots (requires maim).
+bindsym Print exec --no-startup-id sh -c 'maim "$HOME/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png" && date +%s%N > "$HOME/.cache/i3-screenshot-success"'
+bindsym Shift+Print exec --no-startup-id sh -c 'maim -s "$HOME/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png" && date +%s%N > "$HOME/.cache/i3-screenshot-success"'
+
 ###############################################################################
 # Focus
 ###############################################################################
