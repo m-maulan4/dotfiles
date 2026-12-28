@@ -95,3 +95,20 @@ Jalankan `setup-greetd.sh` untuk menulis konfigurasi tuigreet dengan warna dasar
   ```
 
   (Gunakan `qt6ct` sesuai kebutuhan, lalu pilih tema Adwaita di aplikasi `qt5ct`/`qt6ct`.)
+
+### 4. Konfigurasi Git
+
+Atur identitas untuk commit (global, berlaku untuk semua repo):
+
+```
+git config --global user.name "Nama Kamu"
+git config --global user.email "email@contoh.com"
+
+```
+
+Verifikasi:
+
+```
+git config --global --list
+
+```
