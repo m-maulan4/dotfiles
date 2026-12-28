@@ -61,11 +61,30 @@ sudo apt install \
 
 ## Post-Install
 
-### 1. Aktifkan service sistem
+### 1. Berpindah ke NetworkManager & aktifkan service
 
-```
-sudo systemctl enable NetworkManager tlp
+Interface di `/etc/network/interfaces` secara default *unmanaged* oleh NM, jadi backup konfigurasi lama, sisakan `lo`, pasang drop-in `managed=true`, aktifkan NM sebelum mematikan layanan lama, lalu masukkan user ke grup `netdev`:
 
+```bash
+sudo cp /etc/network/interfaces /etc/network/interfaces.bak
+sudo tee /etc/network/interfaces > /dev/null <<'EOF'
+source /etc/network/interfaces.d/*
+
+auto lo
+iface lo inet loopback
+EOF
+
+sudo mkdir -p /etc/NetworkManager/conf.d
+printf '[ifupdown]\nmanaged=true\n' | sudo tee /etc/NetworkManager/conf.d/10-managed-ifupdown.conf
+
+sudo systemctl enable --now NetworkManager
+for svc in networking dhcpcd systemd-networkd; do
+  systemctl is-enabled "$svc" >/dev/null 2>&1 && sudo systemctl disable --now "$svc" || true
+done
+
+sudo usermod -aG netdev "$USER"   # logout/login ulang
+sudo systemctl enable --now tlp
+nmcli device status               # tray nm-applet sudah autostart via i3/config
 ```
 
 ### 2. Aktifkan greetd + tuigreet
@@ -113,6 +132,33 @@ git config --global --list
 
 ```
 
+#### VS Code (`settings.json`)
+
+Tambahkan konfigurasi berikut ke `~/.config/Code/User/settings.json` (gabungkan dengan pengaturan yang sudah ada):
+
+```jsonc
+{
+  "git.enableSmartCommit": true,
+  "git.inputValidationLength": 72,
+  "git.inputValidationSubjectLength": 50,
+  "git.confirmSync": true,
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Follow Conventional Commits strictly: <type>(<scope>): <description>."
+    },
+    {
+      "text": "Allowed types: feat, fix, docs, style, refactor, perf, test, chore, ci, build."
+    },
+    {
+      "text": "Use lowercase for type and scope, imperative mood, no trailing period, and keep subject under 50 characters."
+    },
+    {
+      "text": "Add a concise bulleted body explaining what and why if changes span multiple files."
+    }
+  ]
+}
+```
+
 ### 5. Hide GNU GRUB (Boot Langsung)
 
 Sembunyikan menu GRUB dan boot langsung ke sistem (tekkan `Shift`/`Esc` saat boot untuk menampilkan menu bila perlu):
@@ -133,4 +179,64 @@ Terapkan perubahan:
 
 ```
 sudo update-grub
+```
+
+### 6 Migrasi ifupdown ke NetworkManager — Debian 13
+
+**1. Backup**
+```bash
+sudo cp -a /etc/network/interfaces /root/interfaces.bak-ifupdown
+sudo cp -a /etc/NetworkManager/NetworkManager.conf /root/NetworkManager.conf.bak
+sudo cp -a /etc/resolv.conf /root/resolv.conf.bak
+```
+
+**2. Buat profil NM untuk Ethernet** (jangan di-`up` dulu, device masih *unmanaged*)
+```bash
+sudo nmcli connection add type ethernet ifname enp0s31f6 con-name wired-enp0s31f6 \
+  ipv4.method auto ipv6.method auto autoconnect yes
+```
+
+**3. Ubah `/etc/NetworkManager/NetworkManager.conf`** menjadi hanya:
+```ini
+[main]
+plugins=keyfile
+```
+Hapus baris `managed=false` dan section `[ifupdown]`.
+
+**4. Matikan ifupdown**
+```bash
+sudo systemctl disable --now networking.service
+```
+
+**5. Restart NetworkManager**
+```bash
+sudo systemctl restart NetworkManager
+```
+
+**6. (Opsional) Hubungkan WiFi**
+```bash
+nmcli device wifi connect <SSID> password '<password>'
+```
+
+**7. Uji reboot, lalu bersih-bersih (opsional)**
+```bash
+sudo reboot          # setelah login, ulangi verifikasi di bawah
+sudo apt purge ifupdown
+```
+
+## Verifikasi Berhasil
+
+```bash
+nmcli device status   # enp0s31f6 harus "connected", bukan "unmanaged"
+ip route              # default via gateway terisi
+cat /etc/resolv.conf  # sekarang ditulis NM
+ping -c2 debian.org   # harus berhasil
+```
+
+## Rollback
+
+Restore 3 file backup Langkah 1, lalu:
+```bash
+sudo systemctl enable --now networking.service
+sudo systemctl restart NetworkManager
 ```
