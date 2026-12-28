@@ -112,3 +112,25 @@ Verifikasi:
 git config --global --list
 
 ```
+
+### 5. Hide GNU GRUB (Boot Langsung)
+
+Sembunyikan menu GRUB dan boot langsung ke sistem (tekkan `Shift`/`Esc` saat boot untuk menampilkan menu bila perlu):
+
+```
+sudo nano /etc/default/grub
+```
+
+Ubah/tambahkan baris berikut:
+
+```
+GRUB_TIMEOUT=0
+GRUB_TIMEOUT_STYLE=hidden
+GRUB_CMDLINE_LINUX_DEFAULT="quiet"
+```
+
+Terapkan perubahan:
+
+```
+sudo update-grub
+```
