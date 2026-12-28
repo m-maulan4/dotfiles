@@ -1,32 +1,34 @@
 # Debian 13 (Trixie) i3-wm Setup (Tanpa DE & DM)
 
-Daftar paket siap pakai untuk penggunaan harian pada Debian 13 netinst tanpa Desktop Environment, tanpa Display Manager, tanpa paket font, dan tanpa browser/viewer, dengan tema Adwaita.
+Daftar paket siap pakai untuk penggunaan harian pada Debian 13 netinst tanpa Desktop Environment, dengan greetd + tuigreet sebagai display manager ringan, tanpa paket font dan tanpa browser/viewer, dengan tema Adwaita.
 
 ## 1. Core & Session
 
-* **X11 & Window Manager:** `xserver-xorg`, `xinit`, `x11-xserver-utils`, `dbus-x11`, `i3`
+- **X11 & Window Manager:** `xserver-xorg`, `xinit`, `x11-xserver-utils`, `dbus-x11`, `i3`
 
-* **Terminal & Dasar:** `alacritty`, `git`, `sudo`
+- **Terminal & Dasar:** `alacritty`, `git`, `sudo`
+
+- **Login Manager:** `greetd`, `tuigreet`
 
 ## 2. Desktop, Tema Adwaita & Integrasi Sistem
 
-* **Launcher, Bar & Tampilan:** `rofi`, `polybar`, `picom`, `feh`
+- **Launcher, Bar & Tampilan:** `rofi`, `polybar`, `picom`, `feh`
 
-* **Tema Adwaita & Qt:** `lxappearance`, `gnome-themes-extra`, `adwaita-icon-theme`, `qt5ct`, `qt6ct`, `adwaita-qt`, `adwaita-qt6`
+- **Tema Adwaita & Qt:** `lxappearance`, `gnome-themes-extra`, `adwaita-icon-theme`, `qt5ct`, `qt6ct`, `adwaita-qt`, `adwaita-qt6`
 
-* **Audio:** `pipewire`, `pipewire-pulse`, `wireplumber`, `pamixer`, `pavucontrol`, `playerctl`
+- **Audio:** `pipewire`, `pipewire-pulse`, `wireplumber`, `pamixer`, `pavucontrol`, `playerctl`
 
-* **Network & Bluetooth:** `network-manager`
+- **Network & Bluetooth:** `network-manager`
 
-* **Auth & Automount:** `mate-polkit`, `gnome-keyring`, `gvfs`, `gvfs-backends`, `udisks2`
+- **Auth & Automount:** `mate-polkit`, `gnome-keyring`, `gvfs`, `gvfs-backends`, `udisks2`
 
 ## 3. Utilitas Harian
 
-* **File & Archive:** `thunar`, `thunar-archive-plugin`, `file-roller`, `unzip`, `p7zip-full`, `rsync`
+- **File & Archive:** `thunar`, `thunar-archive-plugin`, `file-roller`, `unzip`, `p7zip-full`, `rsync`
 
-* **Screenshot & Clipboard:** `flameshot`, `maim`, `xclip`
+- **Screenshot & Clipboard:** `flameshot`, `maim`, `xclip`
 
-* **Display, Power & Monitor:** `arandr`, `brightnessctl`, `acpi`, `upower`, `tlp`, `htop`, `xdg-utils`
+- **Display, Power & Monitor:** `arandr`, `brightnessctl`, `acpi`, `upower`, `tlp`, `htop`, `xdg-utils`
 
 ## Instalasi Otomatis (disarankan)
 
@@ -55,7 +57,7 @@ Logout dan login kembali sebagai user biasa, lalu jalankan instalasi paket:
 ```
 sudo apt update
 sudo apt install \
-  xserver-xorg xinit x11-xserver-utils dbus-x11 i3 alacritty git sudo \
+  xserver-xorg xinit x11-xserver-utils dbus-x11 i3 alacritty git sudo greetd tuigreet \
   rofi polybar picom feh \
   lxappearance gnome-themes-extra adwaita-icon-theme qt5ct qt6ct adwaita-qt adwaita-qt6 \
   pipewire pipewire-pulse wireplumber pamixer pavucontrol playerctl \
@@ -67,7 +69,7 @@ sudo apt install \
 
 ```
 
-*(Catatan: cek ketersediaan `adwaita-qt6` di mirror Trixie lokal jika tidak ditemukan.)*
+_(Catatan: cek ketersediaan `adwaita-qt6` di mirror Trixie lokal jika tidak ditemukan.)_
 
 ## Post-Install
 
@@ -78,42 +80,30 @@ sudo systemctl enable NetworkManager bluetooth tlp
 
 ```
 
-### 2. Start i3 tanpa Display Manager
+### 2. Aktifkan greetd + tuigreet
 
-Buat file `~/.xinitrc`:
-
-```
-echo "exec i3" > ~/.xinitrc
+Jalankan `setup-greetd.sh` untuk menulis konfigurasi tuigreet dengan warna dasar ungu, menonaktifkan `getty` di TTY1, dan mengaktifkan greetd:
 
 ```
-
-Agar langsung masuk ke i3 setelah login di TTY1, tambahkan ke `~/.bash_profile` (atau `~/.profile`):
-
+./setup-greetd.sh
 ```
-if [ -z "$DISPLAY" ] && [ "$XDG_VTNR" -eq 1 ]; then
-  exec startx
-fi
-
-```
-
-*(Jika menggunakan zsh, taruh blok tersebut di `~/.zprofile`. Untuk masuk manual tanpa auto-start, gunakan `startx`.)*
 
 ### 3. Aktivasi Tema Adwaita
 
-* **GTK 2/3 & Ikon:** Jalankan `lxappearance`, pilih `Adwaita` (atau `Adwaita-dark`) dan ikon `Adwaita`.
+- **GTK 2/3 & Ikon:** Jalankan `lxappearance`, pilih `Adwaita` (atau `Adwaita-dark`) dan ikon `Adwaita`.
 
-* **GTK 4 / libadwaita (dark):**
+- **GTK 4 / libadwaita (dark):**
 
   ```
   gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
-  
+
   ```
 
-* **Qt:** Tambahkan ke `/etc/environment`:
+- **Qt:** Tambahkan ke `/etc/environment`:
 
   ```
   QT_QPA_PLATFORMTHEME=qt5ct
-  
+
   ```
 
   (Gunakan `qt6ct` sesuai kebutuhan, lalu pilih tema Adwaita di aplikasi `qt5ct`/`qt6ct`.)
