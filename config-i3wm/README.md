@@ -18,29 +18,17 @@ Daftar paket siap pakai untuk penggunaan harian pada Debian 13 netinst tanpa Des
 
 - **Audio:** `pipewire`, `pipewire-pulse`, `wireplumber`, `pamixer`, `pavucontrol`, `playerctl`
 
-- **Network & Bluetooth:** `network-manager`
+- **Network & Bluetooth:** `network-manager`, `network-manager-gnome`
 
 - **Auth & Automount:** `mate-polkit`, `gnome-keyring`, `gvfs`, `gvfs-backends`, `udisks2`
 
 ## 3. Utilitas Harian
 
-- **File & Archive:** `thunar`, `thunar-archive-plugin`, `file-roller`, `unzip`, `p7zip-full`, `rsync`
+- **File & Archive:** `thunar`, `thunar-archive-plugin`, `unzip`
 
 - **Screenshot & Clipboard:** `flameshot`, `maim`, `xclip`
 
-- **Display, Power & Monitor:** `arandr`, `brightnessctl`, `acpi`, `upower`, `tlp`, `htop`, `xdg-utils`
-
-## Instalasi Otomatis (disarankan)
-
-Gunakan `install.sh` untuk memasang semua paket, membuat symlink konfigurasi, mengaktifkan layanan, dan menyiapkan auto-start i3:
-
-```
-./install.sh
-```
-
-Script akan meminta konfirmasi dan memakai `sudo` untuk instalasi paket serta pengaktifan layanan.
-
----
+- **Display, Power & Monitor:** `arandr`, `brightnessctl`, `upower`, `tlp`, `htop`, `xdg-utils`
 
 ## Perintah Instalasi (Manual)
 
@@ -57,26 +45,26 @@ Logout dan login kembali sebagai user biasa, lalu jalankan instalasi paket:
 ```
 sudo apt update
 sudo apt install \
-  xserver-xorg xinit x11-xserver-utils dbus-x11 i3 alacritty git sudo greetd tuigreet \
+  xserver-xorg xinit x11-xserver-utils dbus-x11 i3 alacritty git sudo \
+  greetd tuigreet \
   rofi polybar picom feh \
-  lxappearance gnome-themes-extra adwaita-icon-theme qt5ct qt6ct adwaita-qt adwaita-qt6 \
+  lxappearance gnome-themes-extra adwaita-icon-theme \
+  qt5ct qt6ct adwaita-qt adwaita-qt6 \
   pipewire pipewire-pulse wireplumber pamixer pavucontrol playerctl \
-  network-manager \
+  network-manager network-manager-gnome \
   mate-polkit gnome-keyring gvfs gvfs-backends udisks2 \
-  thunar thunar-archive-plugin file-roller unzip p7zip-full rsync \
+  thunar thunar-archive-plugin unzip \
   flameshot maim xclip \
-  arandr brightnessctl acpi upower tlp htop xdg-utils
+  arandr brightnessctl upower tlp htop xdg-utils
 
 ```
-
-_(Catatan: cek ketersediaan `adwaita-qt6` di mirror Trixie lokal jika tidak ditemukan.)_
 
 ## Post-Install
 
 ### 1. Aktifkan service sistem
 
 ```
-sudo systemctl enable NetworkManager bluetooth tlp
+sudo systemctl enable NetworkManager tlp
 
 ```
 
