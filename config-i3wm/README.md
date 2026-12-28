@@ -16,7 +16,7 @@ Daftar paket siap pakai untuk penggunaan harian pada Debian 13 netinst tanpa Des
 
 - **Tema Adwaita & Qt:** `lxappearance`, `gnome-themes-extra`, `adwaita-icon-theme`, `qt5ct`, `qt6ct`, `adwaita-qt`, `adwaita-qt6`
 
-- **Audio:** `pipewire`, `pipewire-pulse`, `wireplumber`, `pamixer`, `pavucontrol`, `playerctl`
+- **Audio:** `pipewire`, `pipewire-pulse`, `wireplumber`, `pamixer`, `pavucontrol`, `playerctl`, `easyeffects`, `calf-plugins`
 
 - **Network & Bluetooth:** `network-manager`, `network-manager-gnome`
 
@@ -50,7 +50,7 @@ sudo apt install \
   rofi polybar picom feh \
   lxappearance gnome-themes-extra adwaita-icon-theme \
   qt5ct qt6ct adwaita-qt adwaita-qt6 \
-  pipewire pipewire-pulse wireplumber pamixer pavucontrol playerctl \
+  pipewire pipewire-pulse wireplumber pamixer pavucontrol playerctl easyeffects calf-plugins \
   network-manager network-manager-gnome \
   mate-polkit gnome-keyring gvfs gvfs-backends udisks2 \
   thunar thunar-archive-plugin unzip \
