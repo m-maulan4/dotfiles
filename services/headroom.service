@@ -5,6 +5,14 @@ After=network-online.target
 [Service]
 Type=simple
 ExecStart=/home/maulana/.local/bin/headroom proxy --host 127.0.0.1 --port 8787 --code-aware --memory --memory-db-path /home/maulana/.config/headroom/memory.db
+
+#Environment=PYTHONUNBUFFERED=1
+#Environment=HEADROOM_ALLOW_UNAUTHENTICATED_BIND=1
+#Environment=HEADROOM_TELEMETRY=off
+#Environment=HEADROOM_BEACON=off
+#Environment=OPENAI_TARGET_API_URL=http://localhost:3001
+#Environment=HEADROOM_PROXY_TRUSTED_DASHBOARD_CLIENT_CIDRS=192.168.33.0/24
+
 Restart=always
 RestartSec=5
 
